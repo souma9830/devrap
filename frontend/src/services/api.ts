@@ -4,7 +4,9 @@ class SocketService {
   private socket: Socket | null = null;
 
   connect() {
-    this.socket = io('http://localhost:5000');
+    this.socket = io(import.meta.env.VITE_API_URL || 'http://localhost:5000', {
+      transports: ['websocket', 'polling']
+    });
     return this.socket;
   }
 

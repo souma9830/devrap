@@ -61,7 +61,7 @@ export default function ProtocolPage() {
 
   // ── Socket connection ───────────────────────────────────────────────────────
   useEffect(() => {
-    const s = io('http://localhost:5000', { transports: ['websocket', 'polling'] });
+    const s = io(import.meta.env.VITE_API_URL || 'http://localhost:5000', { transports: ['websocket', 'polling'] });
     socketRef.current = s;
 
     s.on('connect',    () => setConnected(true));
